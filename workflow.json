@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Input",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "job_config_agent",
+      "type": "Agent",
+      "label": "Job Configuration Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "exec_analysis_agent",
+      "type": "Agent",
+      "label": "Execution Analysis Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "notif_composer_agent",
+      "type": "Agent",
+      "label": "Notification Composer Agent",
+      "nodeCategory": "agent"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "job_config_agent"
+    },
+    {
+      "source": "input_node",
+      "target": "exec_analysis_agent"
+    },
+    {
+      "source": "input_node",
+      "target": "notif_composer_agent"
+    }
+  ]
+}

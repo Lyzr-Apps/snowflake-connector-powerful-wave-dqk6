@@ -1,0 +1,54 @@
+{
+  "agent_id": "699fdbede1d115fae6185419",
+  "agent_name": "Job Configuration Agent",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "validation_summary": {
+            "type": "string",
+            "description": "Overall validation result summary"
+          },
+          "overall_status": {
+            "type": "string",
+            "description": "PASS or FAIL"
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "check_name": { "type": "string" },
+                "status": { "type": "string", "description": "PASS, FAIL, or WARNING" },
+                "message": { "type": "string" },
+                "suggestion": { "type": "string" }
+              },
+              "required": ["check_name", "status", "message", "suggestion"],
+              "additionalProperties": false
+            },
+            "description": "Individual validation check results"
+          },
+          "next_run_times": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Next 3 scheduled run times based on cron expression"
+          },
+          "warnings": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Non-blocking warnings or suggestions"
+          }
+        },
+        "required": ["validation_summary", "overall_status", "checks", "next_run_times", "warnings"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

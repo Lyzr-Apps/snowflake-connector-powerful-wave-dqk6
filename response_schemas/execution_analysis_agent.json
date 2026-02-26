@@ -1,0 +1,69 @@
+{
+  "agent_id": "699fdbedaa3c827171864955",
+  "agent_name": "Execution Analysis Agent",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "diagnostic_summary": {
+            "type": "string",
+            "description": "Brief summary of the diagnostic findings"
+          },
+          "severity": {
+            "type": "string",
+            "description": "CRITICAL, HIGH, MEDIUM, or LOW"
+          },
+          "root_cause": {
+            "type": "string",
+            "description": "Identified root cause of the issue"
+          },
+          "category": {
+            "type": "string",
+            "description": "Issue category: CONNECTION, AUTHENTICATION, SQL_ERROR, RESOURCE, DATA, TIMEOUT, PERMISSION"
+          },
+          "detailed_findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "finding": { "type": "string" },
+                "evidence": { "type": "string" },
+                "impact": { "type": "string" }
+              },
+              "required": ["finding", "evidence", "impact"],
+              "additionalProperties": false
+            },
+            "description": "Detailed analysis findings with evidence"
+          },
+          "recommendations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "action": { "type": "string" },
+                "priority": { "type": "string", "description": "HIGH, MEDIUM, LOW" },
+                "effort": { "type": "string", "description": "LOW, MEDIUM, HIGH" }
+              },
+              "required": ["action", "priority", "effort"],
+              "additionalProperties": false
+            },
+            "description": "Ordered remediation recommendations"
+          },
+          "downstream_impact": {
+            "type": "string",
+            "description": "Assessment of impact on downstream jobs"
+          }
+        },
+        "required": ["diagnostic_summary", "severity", "root_cause", "category", "detailed_findings", "recommendations", "downstream_impact"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

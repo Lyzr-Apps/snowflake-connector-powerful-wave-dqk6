@@ -1,0 +1,50 @@
+{
+  "agent_name": "Execution Analysis Agent",
+  "agent_id": "699fdbedaa3c827171864955",
+  "description": "Analyzes job execution logs, Snowflake query profiles, and error outputs to provide diagnostic summaries, root cause identification, and recommended remediation actions for failed or slow-running jobs",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "diagnostic_summary": "string",
+    "severity": "string",
+    "root_cause": "string",
+    "category": "string",
+    "detailed_findings": [
+      {
+        "finding": "string",
+        "evidence": "string",
+        "impact": "string"
+      }
+    ],
+    "recommendations": [
+      {
+        "action": "string",
+        "priority": "string",
+        "effort": "string"
+      }
+    ],
+    "downstream_impact": "string"
+  },
+  "example_response": {
+    "diagnostic_summary": "Brief summary of the diagnostic findings",
+    "severity": "CRITICAL, HIGH, MEDIUM, or LOW",
+    "root_cause": "Identified root cause of the issue",
+    "category": "Issue category: CONNECTION, AUTHENTICATION, SQL_ERROR, RESOURCE, DATA, TIMEOUT, PERMISSION",
+    "detailed_findings": [
+      {
+        "finding": "sample string",
+        "evidence": "sample string",
+        "impact": "sample string"
+      }
+    ],
+    "recommendations": [
+      {
+        "action": "sample string",
+        "priority": "HIGH, MEDIUM, LOW",
+        "effort": "LOW, MEDIUM, HIGH"
+      }
+    ],
+    "downstream_impact": "Assessment of impact on downstream jobs"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "agents": {
+    "job_configuration_agent": {
+      "agent_id": "699fdbede1d115fae6185419",
+      "name": "Job Configuration Agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "top_p": 1,
+      "agent_type": "json",
+      "has_image_output": false,
+      "has_voice": false,
+      "has_file_output": false
+    },
+    "execution_analysis_agent": {
+      "agent_id": "699fdbedaa3c827171864955",
+      "name": "Execution Analysis Agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 1,
+      "agent_type": "json",
+      "has_image_output": false,
+      "has_voice": false,
+      "has_file_output": false
+    },
+    "notification_composer_agent": {
+      "agent_id": "699fdbed3d3c6a57cbda06f6",
+      "name": "Notification Composer Agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 1,
+      "agent_type": "json",
+      "has_image_output": false,
+      "has_voice": false,
+      "has_file_output": false
+    }
+  },
+  "workflow_pattern": "multiple_independent",
+  "total_agents": 3
+}

@@ -1,0 +1,34 @@
+{
+  "agent_name": "Notification Composer Agent",
+  "agent_id": "699fdbed3d3c6a57cbda06f6",
+  "description": "Generates alert message templates and notification rules based on user-defined conditions (job failure, success, data threshold breach), structures the notification content for clarity, and confirms the alert configuration",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "rule_validation": "string",
+    "validation_details": "string",
+    "alert_template": {
+      "subject": "string",
+      "body": "string",
+      "priority": "string"
+    },
+    "placeholders_used": [
+      "string"
+    ],
+    "rule_summary": "string"
+  },
+  "example_response": {
+    "rule_validation": "Validation status of the alert rule: VALID or INVALID",
+    "validation_details": "Details about the validation result",
+    "alert_template": {
+      "subject": "Alert subject line template",
+      "body": "Alert body template with placeholders",
+      "priority": "Alert priority: CRITICAL, HIGH, MEDIUM, LOW"
+    },
+    "placeholders_used": [
+      "sample string"
+    ],
+    "rule_summary": "Human-readable summary of the configured alert rule"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "agent_id": "699fdbed3d3c6a57cbda06f6",
+  "agent_name": "Notification Composer Agent",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "rule_validation": {
+            "type": "string",
+            "description": "Validation status of the alert rule: VALID or INVALID"
+          },
+          "validation_details": {
+            "type": "string",
+            "description": "Details about the validation result"
+          },
+          "alert_template": {
+            "type": "object",
+            "properties": {
+              "subject": { "type": "string", "description": "Alert subject line template" },
+              "body": { "type": "string", "description": "Alert body template with placeholders" },
+              "priority": { "type": "string", "description": "Alert priority: CRITICAL, HIGH, MEDIUM, LOW" }
+            },
+            "required": ["subject", "body", "priority"],
+            "additionalProperties": false
+          },
+          "placeholders_used": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "List of template placeholder variables used"
+          },
+          "rule_summary": {
+            "type": "string",
+            "description": "Human-readable summary of the configured alert rule"
+          }
+        },
+        "required": ["rule_validation", "validation_details", "alert_template", "placeholders_used", "rule_summary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

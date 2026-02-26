@@ -1,0 +1,44 @@
+{
+  "agent_name": "Job Configuration Agent",
+  "agent_id": "699fdbede1d115fae6185419",
+  "description": "Validates SQL queries for syntax correctness, verifies Snowflake connection parameters (warehouse, database, schema, role), and confirms job scheduling configuration is complete and error-free before saving to Control-M",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "validation_summary": "string",
+    "overall_status": "string",
+    "checks": [
+      {
+        "check_name": "string",
+        "status": "string",
+        "message": "string",
+        "suggestion": "string"
+      }
+    ],
+    "next_run_times": [
+      "string"
+    ],
+    "warnings": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "validation_summary": "Overall validation result summary",
+    "overall_status": "PASS or FAIL",
+    "checks": [
+      {
+        "check_name": "sample string",
+        "status": "PASS, FAIL, or WARNING",
+        "message": "sample string",
+        "suggestion": "sample string"
+      }
+    ],
+    "next_run_times": [
+      "sample string"
+    ],
+    "warnings": [
+      "sample string"
+    ]
+  }
+}
